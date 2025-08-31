@@ -1,0 +1,35 @@
+ipykernel
+agno
+ollama
+arxiv
+pgvector
+psycopg[binary]
+python-dotenv
+openai
+groq
+chroma
+arxiv
+duckduckgo-search
+
+# net stop postgresql-x64-17
+# net start postgresql-x64-17
+# CREATE USER ai WITH PASSWORD 'ai';
+# CREATE DATABASE ai;
+# GRANT ALL PRIVILEGES ON DATABASE ai TO ai;
+# CREATE EXTENSION IF NOT EXISTS vector;
+
+# -- Connect to postgres (NOT the database you want to drop)
+# \c postgres;
+
+# -- Force disconnect all users from that database
+# SELECT pg_terminate_backend(pid) 
+# FROM pg_stat_activity 
+# WHERE datname = 'ai';
+
+# -- Now drop it
+# DROP DATABASE ai;
+#DROP USER ai;
+
+#REASSIGN OWNED BY ai TO postgres;
+#DROP OWNED BY ai;
+#DROP USER ai;
